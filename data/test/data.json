@@ -49,6 +49,14 @@
       "2024_Gap": {
         "file": "inputs/2024/SF2024eleID_Gap.root",
         "desc": "2024 HZZ electron ID SFs (1.444 < |eta| < 1.556)"
+      },
+      "2025": {
+        "file": "inputs/2024/SF2024eleID.root",
+        "desc": "2024 HZZ electron ID SFs (-1.5 < eta < 0 and -1.2 < phi < -0.8)"
+      },
+      "2025_Gap": {
+        "file": "inputs/2024/SF2024eleID_Gap.root",
+        "desc": "2024 HZZ electron ID SFs (1.444 < |eta| < 1.556)"
       }
     }
   },

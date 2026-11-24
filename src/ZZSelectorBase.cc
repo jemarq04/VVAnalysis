@@ -50,7 +50,7 @@ void ZZSelectorBase::SetScaleFactors() {
       //no SFs available for 2025 yet
       yearstring = "Run3-25Prompt-Summer24-NanoAODv15";
       EleRecoSF_Name_ = "2025Prompt";
-      year = "2024";
+      year = "2025";
     } else
       throw std::invalid_argument("");
   } catch (...) {
@@ -59,14 +59,14 @@ void ZZSelectorBase::SetScaleFactors() {
   }
 
   try {
-    if (year != "2024")
-      pileupSF_ = correction::CorrectionSet::from_file(TString::Format("%s/LUM/%s/latest/puWeights.json.gz", basename.c_str(), yearstring.c_str()).Data());
-    else if (yearstring == "Run3-25Prompt-Summer24-NanoAODv15")
+    if (year == "2024")
+      pileupSF_ =
+          correction::CorrectionSet::from_file(TString::Format("%s/LUM/%s/latest/puWeights_BCDEFGHI.json.gz", basename.c_str(), yearstring.c_str()).Data());
+    else if (year == "2025")
       pileupSF_ = correction::CorrectionSet::from_file(
           TString::Format("%s/LUM/%s/latest/puWeights_2025pp_Golden_Summer24_25ns_69200ub.json.gz", basename.c_str(), yearstring.c_str()).Data());
     else
-      pileupSF_ =
-          correction::CorrectionSet::from_file(TString::Format("%s/LUM/%s/latest/puWeights_BCDEFGHI.json.gz", basename.c_str(), yearstring.c_str()).Data());
+      pileupSF_ = correction::CorrectionSet::from_file(TString::Format("%s/LUM/%s/latest/puWeights.json.gz", basename.c_str(), yearstring.c_str()).Data());
   } catch (...) {
     std::cerr << "ERROR: " << name_ << " Must pass valid pileup weights SF" << std::endl;
     throw std::invalid_argument("Must pass valid pileup weights SF");
