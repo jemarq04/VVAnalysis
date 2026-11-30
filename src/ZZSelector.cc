@@ -18,11 +18,10 @@ void ZZSelector::Init(TTree* tree) {
   // This would be set true inside ZZBackground Selector
   // isNonPrompt_ = false;
 
-  systHists_ = {"yield",        "Mass",         "MassFull",    "LepPt",      "LepEta",       "nJets",        "nJets_central",
-                "jetPt[1]",     "jetPt[0]",     "jetEta[0]",   "jetEta[1]",  "absjetEta[0]", "absjetEta[1]", "Mass0j",
-                "Mass1j",       "Mass2j",       "Mass3j",      "Mass34j",    "Mass4j",       "Mass0jFull",   "Mass1jFull",
-                "Mass2jFull",   "Mass3jFull",   "Mass34jFull", "Mass4jFull", "CosTheta1",    "CosTheta2",    "CosThetaCombined",
-                "CosThetaStar", "RapidityDiff", "dPhiOSll"};
+  systHists_ = {"yield",       "Mass",          "MassFull",  "dPhiZ1Z2",  "dRZ1Z2",           "ZPtLeading",   "ZPtSubleading", "LepPt",        "LepEta",
+                "nJets",       "nJets_central", "jetPt[1]",  "jetPt[0]",  "jetEta[0]",        "jetEta[1]",    "absjetEta[0]",  "absjetEta[1]", "Mass0j",
+                "Mass1j",      "Mass2j",        "Mass3j",    "Mass34j",   "Mass4j",           "Mass0jFull",   "Mass1jFull",    "Mass2jFull",   "Mass3jFull",
+                "Mass34jFull", "Mass4jFull",    "CosTheta1", "CosTheta2", "CosThetaCombined", "CosThetaStar", "RapidityDiff",  "dPhiOSll"};
   // hists1D_ = {
   //      "yield", "backgroundControlYield","nTruePU","nvtx","ZMass","Z1Mass","Z2Mass","ZZPt",
   //      "Z1Pt","Z2Pt","Z1Phi","Z2Phi","dPhiZ1Z2","ZPt","LepPt","LepEta",
@@ -31,48 +30,30 @@ void ZZSelector::Init(TTree* tree) {
   //      "Z2lep2_Eta","Z2lep2_Phi","Z2lep2_Pt","Z2lep2_PdgId","Mass","nJets",
   // };
 
-  hists1D_ = {"yield",        "Z1Mass",        "Z2Mass",
-              "ZMass",        "Z1MassFull",    "Z2MassFull",
-              "ZMassFull",    "EleZMass",      "MuZMass",
-              "LepPt",        "ElePt",         "MuPt",
-              "LepPt1",       "LepPt2",        "LepPt3",
-              "LepPt4",       "Z1LepPt",       "Z2LepPt",
-              "LepPhi",       "ElePhi",        "MuPhi",
-              "LepEta",       "EleEta",        "MuEta",
-              "Mass",         "ZZPt",          "ZPt",
-              "nJets",        "nJets_central", "MassFull",
-              "CosTheta1",    "CosTheta2",     "CosThetaCombined",
-              "CosThetaStar", "RapidityDiff",  "dPhiOSll",
-              "Mass0j",       "Mass1j",        "Mass2j",
-              "Mass3j",       "Mass34j",       "Mass4j",
-              "Mass0jFull",   "Mass1jFull",    "Mass2jFull",
-              "Mass3jFull",   "Mass34jFull",   "Mass4jFull",
-              "jetEta[0]",    "absjetEta[0]",  "jetEta[1]",
-              "absjetEta[1]", "jetPt[0]",      "jetPt[1]"};
+  hists1D_ = {"yield",      "Z1Mass",           "Z2Mass",        "ZMass",        "Z1MassFull",    "Z2MassFull", "ZMassFull",
+              "EleZMass",   "MuZMass",          "LepPt",         "ElePt",        "MuPt",          "LepPt1",     "LepPt2",
+              "LepPt3",     "LepPt4",           "Z1LepPt",       "Z2LepPt",      "LepPhi",        "ElePhi",     "MuPhi",
+              "LepEta",     "EleEta",           "MuEta",         "Mass",         "ZZPt",          "dPhiZ1Z2",   "dRZ1Z2",
+              "ZPt",        "ZPtLeading",       "ZPtSubleading", "nJets",        "nJets_central", "MassFull",   "CosTheta1",
+              "CosTheta2",  "CosThetaCombined", "CosThetaStar",  "RapidityDiff", "dPhiOSll",      "Mass0j",     "Mass1j",
+              "Mass2j",     "Mass3j",           "Mass34j",       "Mass4j",       "Mass0jFull",    "Mass1jFull", "Mass2jFull",
+              "Mass3jFull", "Mass34jFull",      "Mass4jFull",    "jetEta[0]",    "absjetEta[0]",  "jetEta[1]",  "absjetEta[1]",
+              "jetPt[0]",   "jetPt[1]"};
 
   jetTest2D_ = {};  // also defined in hists1D_ to pass checks in InitializeHistogramsFromConfig()
   jethists1D_ = {"Mass",         "MassFull",     "nJets",      "nJets_central", "jetPt[1]",   "jetPt[0]",   "jetEta[0]",   "jetEta[1]",
                  "absjetEta[0]", "absjetEta[1]", "mjj",        "dEtajj",        "Mass0j",     "Mass1j",     "Mass2j",      "Mass3j",
                  "Mass34j",      "Mass4j",       "Mass0jFull", "Mass1jFull",    "Mass2jFull", "Mass3jFull", "Mass34jFull", "Mass4jFull"};
 
-  weighthists1D_ = {"yield",        "Z1Mass",        "Z2Mass",
-                    "ZMass",        "Z1MassFull",    "Z2MassFull",
-                    "ZMassFull",    "EleZMass",      "MuZMass",
-                    "LepPt",        "ElePt",         "MuPt",
-                    "LepPt1",       "LepPt2",        "LepPt3",
-                    "LepPt4",       "Z1LepPt",       "Z2LepPt",
-                    "LepPhi",       "ElePhi",        "MuPhi",
-                    "LepEta",       "EleEta",        "MuEta",
-                    "Mass",         "ZZPt",          "ZPt",
-                    "nJets",        "nJets_central", "MassFull",
-                    "CosTheta1",    "CosTheta2",     "CosThetaCombined",
-                    "CosThetaStar", "RapidityDiff",  "dPhiOSll",
-                    "Mass0j",       "Mass1j",        "Mass2j",
-                    "Mass3j",       "Mass34j",       "Mass4j",
-                    "Mass0jFull",   "Mass1jFull",    "Mass2jFull",
-                    "Mass3jFull",   "Mass34jFull",   "Mass4jFull",
-                    "jetEta[0]",    "absjetEta[0]",  "jetEta[1]",
-                    "absjetEta[1]", "jetPt[0]",      "jetPt[1]"};
+  weighthists1D_ = {"yield",      "Z1Mass",           "Z2Mass",        "ZMass",        "Z1MassFull",    "Z2MassFull", "ZMassFull",
+                    "EleZMass",   "MuZMass",          "LepPt",         "ElePt",        "MuPt",          "LepPt1",     "LepPt2",
+                    "LepPt3",     "LepPt4",           "Z1LepPt",       "Z2LepPt",      "LepPhi",        "ElePhi",     "MuPhi",
+                    "LepEta",     "EleEta",           "MuEta",         "Mass",         "ZZPt",          "dPhiZ1Z2",   "dRZ1Z2",
+                    "ZPt",        "ZPtLeading",       "ZPtSubleading", "nJets",        "nJets_central", "MassFull",   "CosTheta1",
+                    "CosTheta2",  "CosThetaCombined", "CosThetaStar",  "RapidityDiff", "dPhiOSll",      "Mass0j",     "Mass1j",
+                    "Mass2j",     "Mass3j",           "Mass34j",       "Mass4j",       "Mass0jFull",    "Mass1jFull", "Mass2jFull",
+                    "Mass3jFull", "Mass34jFull",      "Mass4jFull",    "jetEta[0]",    "absjetEta[0]",  "jetEta[1]",  "absjetEta[1]",
+                    "jetPt[0]",   "jetPt[1]"};
   ZZSelectorBase::Init(tree);
   // fCutFormula = new TTreeFormula("CutFormula", fOption, fChain);
   // fCutFormula->SetQuickLoad(kTRUE);
@@ -1329,8 +1310,8 @@ void ZZSelector::FillHistograms(Long64_t entry, std::pair<Systematic, std::strin
       SafeHistFill(weighthistMap1D_, getHistName("Z2LepPt", variation.second), l4Pt, i, lheweight);
       //SafeHistFill(weighthistMap1D_, getHistName("e1PtSorted", variation.second), e1PtTmp, i, lheweight);
       //SafeHistFill(weighthistMap1D_, getHistName("e2PtSorted", variation.second), e2PtTmp, i, lheweight);
-      //SafeHistFill(weighthistMap1D_, getHistName("dPhiZ1Z2", variation.second), dPhiZZ, i, lheweight);
-      //SafeHistFill(weighthistMap1D_, getHistName("dRZ1Z2", variation.second), dRZZ, i, lheweight);
+      SafeHistFill(weighthistMap1D_, getHistName("dPhiZ1Z2", variation.second), dPhiZZ, i, lheweight);
+      SafeHistFill(weighthistMap1D_, getHistName("dRZ1Z2", variation.second), dRZZ, i, lheweight);
       //SafeHistFill(weighthistMap1D_, getHistName("SIP3D", variation.second), l1SIP3D, i, lheweight);
       //SafeHistFill(weighthistMap1D_, getHistName("SIP3D", variation.second), l2SIP3D, i, lheweight);
       //SafeHistFill(weighthistMap1D_, getHistName("SIP3D", variation.second), l3SIP3D, i, lheweight);
@@ -1449,8 +1430,8 @@ void ZZSelector::FillHistograms(Long64_t entry, std::pair<Systematic, std::strin
   SafeHistFill(histMap1D_, getHistName("ZPt", variation.second), Z2Pt, weight);
   SafeHistFill(histMap1D_, getHistName("ZPtLeading", variation.second), Z1PtTmp, weight);
   SafeHistFill(histMap1D_, getHistName("ZPtSubleading", variation.second), Z2PtTmp, weight);
-  //SafeHistFill(histMap1D_, getHistName("dPhiZ1Z2", variation.second), dPhiZZ, weight);
-  //SafeHistFill(histMap1D_, getHistName("dRZ1Z2", variation.second), dRZZ, weight);
+  SafeHistFill(histMap1D_, getHistName("dPhiZ1Z2", variation.second), dPhiZZ, weight);
+  SafeHistFill(histMap1D_, getHistName("dRZ1Z2", variation.second), dRZZ, weight);
   SafeHistFill(histMap1D_, getHistName("ZZPt", variation.second), Pt, weight);
   //SafeHistFill(histMap1D_, getHistName("ZZEta", variation.second), Eta, weight);
   SafeHistFill(histMap1D_, getHistName("CosTheta1", variation.second), CosTheta1, weight);
