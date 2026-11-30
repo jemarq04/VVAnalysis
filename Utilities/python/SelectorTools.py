@@ -19,8 +19,7 @@ class SelectorDriver(object):
             "WGen": "WGenSelector",
             "ZGen": "ZGenSelector",
             "ThreeLep": "ThreeLepSelector",
-        }
-        self.selector_map.update({f"ZZ4l{year}": "ZZSelector" for year in ConfigureJobs.getLumiMap().keys()})
+        } | {f"ZZ4l{year}": "ZZSelector" for year in ConfigureJobs.getLumiMap().keys()}
 
         self.analysis = analysis
         self.selection = selection
