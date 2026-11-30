@@ -76,6 +76,8 @@ systHist_Ori = [
     "dPhiZ1Z2",
     "dRZ1Z2",
     "ZPt",
+    "ZPtLeading",
+    "ZPtSubleading",
     "LepPt",
     "LepEta",
     "CosTheta1",
@@ -91,6 +93,8 @@ systHistList = [
     "yield",
     "Mass",
     "MassFull",
+    "ZPtLeading",
+    "ZPtSubleading",
     "LepPt",
     "LepEta",
     "nJets",
@@ -141,6 +145,8 @@ hists1D_Ori = [
     "dPhiZ1Z2",
     "dRZ1Z2",
     "ZPt",
+    "ZPtLeading",
+    "ZPtSubleading",
     "Z1LepPt",
     "Z2LepPt",
     "LepPt",
@@ -266,6 +272,8 @@ hists1DList = [
     "Mass",
     "ZZPt",
     "ZPt",
+    "ZPtLeading",
+    "ZPtSubleading",
     "nJets",
     "nJets_central",
     "MassFull",
@@ -419,6 +427,13 @@ with open("src/ZZSelectorTemplateFilledTmp.cc", "r") as fout2:
                 if "//finish sorting lepton pt" in line:
                     line = line + "*/" + "\n"
 
+            if not any(name in hists1DList for name in ["ZPtLeading", "ZPtSubleading"]):
+                if "//sort Z pt" in line:
+                    line = "/*" + line
+
+                if "//finish sorting Z pt" in line:
+                    line = line + "*/" + "\n"
+
             if "\n" not in line:
                 print("Line doesn't contain \\n")
                 line += "\n"
@@ -467,6 +482,8 @@ Genhists1D_Ori = [
     "GenZZPt",
     "GenZZEta",
     "GenZPt",
+    "GenZPtLeading",
+    "GenZPtSubleading",
     "GendPhiZ1Z2",
     "GendRZ1Z2",
     "GenLepPt",
@@ -510,6 +527,8 @@ Genhists1D = [
     "GenLepPt",
     "GenLepPt1",
     "GenLepEta",
+    "GenZPtLeading",
+    "GenZPtSubleading",
 ]
 
 

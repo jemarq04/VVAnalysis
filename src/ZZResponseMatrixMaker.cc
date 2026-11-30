@@ -21,16 +21,16 @@ void ZZResponseMatrixMaker::Init(TTree* tree) {
               "ZZPt_ResponseMatrix",
               "dPhiZ1Z2_ResponseMatrix",
               "dRZ1Z2_ResponseMatrix",
-              "Z1Pt_ResponseMatrix",
-              "Z2Pt_ResponseMatrix",
+              "ZPtLeading_ResponseMatrix",
+              "ZPtSubleading_ResponseMatrix",
               "LepPt1_ResponseMatrix",
               "LepPt2_ResponseMatrix"};
   systHists2D_ = {"Mass_ResponseMatrix",
                   "ZZPt_ResponseMatrix",
                   "dPhiZ1Z2_ResponseMatrix",
                   "dRZ1Z2_ResponseMatrix",
-                  "Z1Pt_ResponseMatrix",
-                  "Z2Pt_ResponseMatrix",
+                  "ZPtLeading_ResponseMatrix",
+                  "ZPtSubleading_ResponseMatrix",
                   "LepPt1_ResponseMatrix",
                   "LepPt2_ResponseMatrix"};
   ZZSelectorBase::Init(tree);
@@ -232,8 +232,8 @@ void ZZResponseMatrixMaker::FillHistograms(Long64_t entry, std::pair<Systematic,
 
   std::sort(zpt, zpt + 2, std::greater<float>());
   std::sort(genzpt, genzpt + 2, std::greater<float>());
-  SafeHistFill(histMap2D_, getHistName("Z1Pt_ResponseMatrix", variation.second), zpt[0], genzpt[0], weight);
-  SafeHistFill(histMap2D_, getHistName("Z2Pt_ResponseMatrix", variation.second), zpt[1], genzpt[1], weight);
+  SafeHistFill(histMap2D_, getHistName("ZPtLeading_ResponseMatrix", variation.second), zpt[0], genzpt[0], weight);
+  SafeHistFill(histMap2D_, getHistName("ZPtSubleading_ResponseMatrix", variation.second), zpt[1], genzpt[1], weight);
 
   // Fill single leading lepton response matrices
   struct Lepton {

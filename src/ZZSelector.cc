@@ -1025,6 +1025,13 @@ void ZZSelector::FillHistograms(Long64_t entry, std::pair<Systematic, std::strin
 
   //finish sorting lepton pt
 
+  //sort Z pt
+  float zpt_array[] = {Z1Pt, Z2Pt};
+  std::sort(zpt_array, zpt_array + 2, std::greater<float>());
+  float Z1PtTmp = zpt_array[0];
+  float Z2PtTmp = zpt_array[1];
+  //finish sorting Z pt
+
   if (80 < Mass && Mass < 110) {
     //SafeHistFill(histMap1D_, getHistName("PassTriggerFull", variation.second), 1, weight);
 
@@ -1286,6 +1293,8 @@ void ZZSelector::FillHistograms(Long64_t entry, std::pair<Systematic, std::strin
       //SafeHistFill(weighthistMap1D_, getHistName("ZZEta", variation.second), Eta, i, lheweight);
       SafeHistFill(weighthistMap1D_, getHistName("ZPt", variation.second), Z1Pt, i, lheweight);
       SafeHistFill(weighthistMap1D_, getHistName("ZPt", variation.second), Z2Pt, i, lheweight);
+      SafeHistFill(weighthistMap1D_, getHistName("ZPtLeading", variation.second), Z1PtTmp, i, lheweight);
+      SafeHistFill(weighthistMap1D_, getHistName("ZPtSubleading", variation.second), Z2PtTmp, i, lheweight);
       SafeHistFill(weighthistMap1D_, getHistName("Z1Mass", variation.second), Z1Mass, i, lheweight);
       SafeHistFill(weighthistMap1D_, getHistName("Z2Mass", variation.second), Z2Mass, i, lheweight);
       SafeHistFill(weighthistMap1D_, getHistName("ZMass", variation.second), Z1Mass, i, lheweight);
@@ -1438,6 +1447,8 @@ void ZZSelector::FillHistograms(Long64_t entry, std::pair<Systematic, std::strin
   SafeHistFill(histMap1D_, getHistName("ZMass", variation.second), Z2Mass, weight);
   SafeHistFill(histMap1D_, getHistName("ZPt", variation.second), Z1Pt, weight);
   SafeHistFill(histMap1D_, getHistName("ZPt", variation.second), Z2Pt, weight);
+  SafeHistFill(histMap1D_, getHistName("ZPtLeading", variation.second), Z1PtTmp, weight);
+  SafeHistFill(histMap1D_, getHistName("ZPtSubleading", variation.second), Z2PtTmp, weight);
   //SafeHistFill(histMap1D_, getHistName("dPhiZ1Z2", variation.second), dPhiZZ, weight);
   //SafeHistFill(histMap1D_, getHistName("dRZ1Z2", variation.second), dRZZ, weight);
   SafeHistFill(histMap1D_, getHistName("ZZPt", variation.second), Pt, weight);

@@ -358,6 +358,8 @@ void ZZGenSelector::FillHistograms(Long64_t entry, std::pair<Systematic, std::st
   }
   //End filling ntuple
 
+  float zpt_array[] = {GenZ1pt, GenZ2pt};
+  std::sort(zpt_array, zpt_array + 2, std::greater<float>());
   SafeHistFill(histMap1D_, getHistName("Genyield", variation.second), 1, Genweight);
   SafeHistFill(histMap1D_, getHistName("GenMass", variation.second), GenMass, Genweight);
   SafeHistFill(histMap1D_, getHistName("GennJets", variation.second), GenjetPt->size(), Genweight);
@@ -365,6 +367,8 @@ void ZZGenSelector::FillHistograms(Long64_t entry, std::pair<Systematic, std::st
   //  SafeHistFill(histMap1D_, getHistName("GenZMass", variation.second), GenZ2mass, Genweight);
   //  SafeHistFill(histMap1D_, getHistName("GenZPt", variation.second), GenZ1pt, Genweight);
   //  SafeHistFill(histMap1D_, getHistName("GenZPt", variation.second), GenZ2pt, Genweight);
+  SafeHistFill(histMap1D_, getHistName("GenZPtLeading", variation.second), zpt_array[0], Genweight);
+  SafeHistFill(histMap1D_, getHistName("GenZPtSubleading", variation.second), zpt_array[1], Genweight);
   //  SafeHistFill(histMap1D_, getHistName("GenZZPt", variation.second), GenPt, Genweight);
   //  SafeHistFill(histMap1D_, getHistName("GenZZEta", variation.second), GenEta, Genweight);
   //  SafeHistFill(histMap1D_, getHistName("GendPhiZ1Z2", variation.second), GendPhiZZ, Genweight);
