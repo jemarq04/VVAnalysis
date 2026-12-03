@@ -488,14 +488,10 @@ void ZZSelector::ApplyScaleFactors() {
         weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e3), l3Eta, pt_e3, l3Phi});
         weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e4), l4Eta, pt_e4, l4Phi});
       } else {
-        if (EleRecoSF_Name_ != "2025Prompt" || GetEleRecoSFName(pt_e1) != "RecoBelow20")
-          weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e1), l1Eta, pt_e1});
-        if (EleRecoSF_Name_ != "2025Prompt" || GetEleRecoSFName(pt_e2) != "RecoBelow20")
-          weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e2), l2Eta, pt_e2});
-        if (EleRecoSF_Name_ != "2025Prompt" || GetEleRecoSFName(pt_e3) != "RecoBelow20")
-          weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e3), l3Eta, pt_e3});
-        if (EleRecoSF_Name_ != "2025Prompt" || GetEleRecoSFName(pt_e4) != "RecoBelow20")
-          weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e4), l4Eta, pt_e4});
+        weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e1), l1Eta, pt_e1});
+        weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e2), l2Eta, pt_e2});
+        weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e3), l3Eta, pt_e3});
+        weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e4), l4Eta, pt_e4});
       }
     }
   } else if (channel_ == eemm || channel_ == mmee) {
@@ -526,10 +522,8 @@ void ZZSelector::ApplyScaleFactors() {
         weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e1), l1Eta, pt_e1, l1Phi});
         weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e2), l2Eta, pt_e2, l2Phi});
       } else {
-        if (EleRecoSF_Name_ != "2025Prompt" || GetEleRecoSFName(pt_e1) != "RecoBelow20")
-          weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e1), l1Eta, pt_e1});
-        if (EleRecoSF_Name_ != "2025Prompt" || GetEleRecoSFName(pt_e2) != "RecoBelow20")
-          weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e2), l2Eta, pt_e2});
+        weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e1), l1Eta, pt_e1});
+        weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e2), l2Eta, pt_e2});
       }
     }
     if (mIdSF_ != nullptr) {
@@ -616,19 +610,15 @@ void ZZSelector::ShiftEfficiencies(Systematic variation) {
                     recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e3), l3Eta, pt_e3, l3Phi});
           weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), (shift == "up") ? "sfup" : "sfdown", GetEleRecoSFName(pt_e4), l4Eta, pt_e4, l4Phi}) /
                     recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e4), l4Eta, pt_e4, l4Phi});
-        } else if (EleRecoSF_Name_ != "2025Prompt" || GetEleRecoSFName(pt_e1) != "RecoBelow20") {
-          if (EleRecoSF_Name_ != "2025Prompt" || GetEleRecoSFName(pt_e1) != "RecoBelow20")
-            weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), (shift == "up") ? "sfup" : "sfdown", GetEleRecoSFName(pt_e1), l1Eta, pt_e1}) /
-                      recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e1), l1Eta, pt_e1});
-          if (EleRecoSF_Name_ != "2025Prompt" || GetEleRecoSFName(pt_e2) != "RecoBelow20")
-            weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), (shift == "up") ? "sfup" : "sfdown", GetEleRecoSFName(pt_e2), l2Eta, pt_e2}) /
-                      recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e2), l2Eta, pt_e2});
-          if (EleRecoSF_Name_ != "2025Prompt" || GetEleRecoSFName(pt_e3) != "RecoBelow20")
-            weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), (shift == "up") ? "sfup" : "sfdown", GetEleRecoSFName(pt_e3), l3Eta, pt_e3}) /
-                      recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e3), l3Eta, pt_e3});
-          if (EleRecoSF_Name_ != "2025Prompt" || GetEleRecoSFName(pt_e4) != "RecoBelow20")
-            weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), (shift == "up") ? "sfup" : "sfdown", GetEleRecoSFName(pt_e4), l4Eta, pt_e4}) /
-                      recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e4), l4Eta, pt_e4});
+        } else {
+          weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), (shift == "up") ? "sfup" : "sfdown", GetEleRecoSFName(pt_e1), l1Eta, pt_e1}) /
+                    recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e1), l1Eta, pt_e1});
+          weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), (shift == "up") ? "sfup" : "sfdown", GetEleRecoSFName(pt_e2), l2Eta, pt_e2}) /
+                    recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e2), l2Eta, pt_e2});
+          weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), (shift == "up") ? "sfup" : "sfdown", GetEleRecoSFName(pt_e3), l3Eta, pt_e3}) /
+                    recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e3), l3Eta, pt_e3});
+          weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), (shift == "up") ? "sfup" : "sfdown", GetEleRecoSFName(pt_e4), l4Eta, pt_e4}) /
+                    recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e4), l4Eta, pt_e4});
         }
       }
     }
@@ -686,12 +676,10 @@ void ZZSelector::ShiftEfficiencies(Systematic variation) {
           weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), (shift == "up") ? "sfup" : "sfdown", GetEleRecoSFName(pt_e2), l2Eta, pt_e2, l2Phi}) /
                     recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e2), l2Eta, pt_e2, l2Phi});
         } else {
-          if (EleRecoSF_Name_ != "2025Prompt" || GetEleRecoSFName(pt_e1) != "RecoBelow20")
-            weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), (shift == "up") ? "sfup" : "sfdown", GetEleRecoSFName(pt_e1), l1Eta, pt_e1}) /
-                      recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e1), l1Eta, pt_e1});
-          if (EleRecoSF_Name_ != "2025Prompt" || GetEleRecoSFName(pt_e2) != "RecoBelow20")
-            weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), (shift == "up") ? "sfup" : "sfdown", GetEleRecoSFName(pt_e2), l2Eta, pt_e2}) /
-                      recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e2), l2Eta, pt_e2});
+          weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), (shift == "up") ? "sfup" : "sfdown", GetEleRecoSFName(pt_e1), l1Eta, pt_e1}) /
+                    recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e1), l1Eta, pt_e1});
+          weight *= recoref->evaluate({EleRecoSF_Name_.c_str(), (shift == "up") ? "sfup" : "sfdown", GetEleRecoSFName(pt_e2), l2Eta, pt_e2}) /
+                    recoref->evaluate({EleRecoSF_Name_.c_str(), "sf", GetEleRecoSFName(pt_e2), l2Eta, pt_e2});
         }
       }
     }

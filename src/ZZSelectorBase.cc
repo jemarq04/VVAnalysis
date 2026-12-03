@@ -47,7 +47,6 @@ void ZZSelectorBase::SetScaleFactors() {
       EleRecoSF_Name_ = "2024Prompt";
       year = "2024";
     } else if (year == "2025" || (year == "Run3Combined" && name_.find("_2025") != std::string::npos)) {
-      //no SFs available for 2025 yet
       yearstring = "Run3-25Prompt-Summer24-NanoAODv15";
       EleRecoSF_Name_ = "2025Prompt";
       year = "2025";
