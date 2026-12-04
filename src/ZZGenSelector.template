@@ -366,6 +366,7 @@ void ZZGenSelector::FillHistograms(Long64_t entry, std::pair<Systematic, std::st
   Float_t leps[] = {Genl1Pt, Genl2Pt, Genl3Pt, Genl4Pt};
   std::sort(leps, leps + 4, std::greater<float>());
   SafeHistFill(histMap1D_, getHistName("GenLepPt1", variation.second), leps[0], Genweight);
+  SafeHistFill(histMap1D_, getHistName("GenLepPt2", variation.second), leps[1], Genweight);
 
   SafeHistFill(histMap1D_, getHistName("GenLepPt", variation.second), Genl1Pt, Genweight);
   SafeHistFill(histMap1D_, getHistName("GenLepPt", variation.second), Genl2Pt, Genweight);

@@ -4,11 +4,11 @@
 
 void ZZGenSelector::Init(TTree* tree) {
   //allChannels_ = {"ee","mm",};
-  hists1D_ = {"Genyield",      "GenMass",       "GenMassFull",     "GennJets",        "GennJets_central", "GenjetPt[1]",   "GenjetPt[0]",
-              "GenjetEta[0]",  "GenjetEta[1]",  "GenabsjetEta[0]", "GenabsjetEta[1]", "Genmjj",           "GendEtajj",     "GenMass0j",
-              "GenMass1j",     "GenMass2j",     "GenMass3j",       "GenMass34j",      "GenMass4j",        "GenMass0jFull", "GenMass1jFull",
-              "GenMass2jFull", "GenMass3jFull", "GenMass34jFull",  "GenMass4jFull",   "GenLepPt",         "GenLepPt1",     "GenLepEta",
-              "GenZZPt",       "GendPhiZ1Z2",   "GendRZ1Z2",       "GenZPtLeading",   "GenZPtSubleading"};
+  hists1D_ = {"Genyield",      "GenMass",       "GenMassFull",     "GennJets",        "GennJets_central", "GenjetPt[1]",     "GenjetPt[0]",
+              "GenjetEta[0]",  "GenjetEta[1]",  "GenabsjetEta[0]", "GenabsjetEta[1]", "Genmjj",           "GendEtajj",       "GenMass0j",
+              "GenMass1j",     "GenMass2j",     "GenMass3j",       "GenMass34j",      "GenMass4j",        "GenMass0jFull",   "GenMass1jFull",
+              "GenMass2jFull", "GenMass3jFull", "GenMass34jFull",  "GenMass4jFull",   "GenLepPt",         "GenLepPt1",       "GenLepPt2",
+              "GenLepEta",     "GenZZPt",       "GendPhiZ1Z2",     "GendRZ1Z2",       "GenZPtLeading",    "GenZPtSubleading"};
 
   weighthists1D_ = {"Genyield",      "GenMass",       "GenMassFull",     "GennJets",        "GennJets_central", "GenjetPt[1]",   "GenjetPt[0]",
                     "GenjetEta[0]",  "GenjetEta[1]",  "GenabsjetEta[0]", "GenabsjetEta[1]", "Genmjj",           "GendEtajj",     "GenMass0j",
@@ -379,6 +379,7 @@ void ZZGenSelector::FillHistograms(Long64_t entry, std::pair<Systematic, std::st
   Float_t leps[] = {Genl1Pt, Genl2Pt, Genl3Pt, Genl4Pt};
   std::sort(leps, leps + 4, std::greater<float>());
   SafeHistFill(histMap1D_, getHistName("GenLepPt1", variation.second), leps[0], Genweight);
+  SafeHistFill(histMap1D_, getHistName("GenLepPt2", variation.second), leps[1], Genweight);
 
   SafeHistFill(histMap1D_, getHistName("GenLepPt", variation.second), Genl1Pt, Genweight);
   SafeHistFill(histMap1D_, getHistName("GenLepPt", variation.second), Genl2Pt, Genweight);
