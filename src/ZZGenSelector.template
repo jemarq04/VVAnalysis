@@ -54,13 +54,13 @@ void ZZGenSelector::LoadBranchesUWVV(Long64_t entry, std::pair<Systematic, std::
     b_Genl4Pt->GetEntry(entry);
     b_Genl4Eta->GetEntry(entry);
     b_Genl4Phi->GetEntry(entry);
-    b_GenZ2mass->GetEntry(entry);
-    b_GenZ2pt->GetEntry(entry);
+    b_GenZ2Mass->GetEntry(entry);
+    b_GenZ2Pt->GetEntry(entry);
     b_GenZ2Phi->GetEntry(entry);
     b_GenZ2Eta->GetEntry(entry);
   }
-  b_GenZ1mass->GetEntry(entry);
-  b_GenZ1pt->GetEntry(entry);
+  b_GenZ1Mass->GetEntry(entry);
+  b_GenZ1Pt->GetEntry(entry);
   b_GenZ1Phi->GetEntry(entry);
   b_GenZ1Eta->GetEntry(entry);
   // std::cout<<"Genweight before: "<<Genweight<<std::endl;
@@ -136,8 +136,8 @@ void ZZGenSelector::GetPolarizationVariables() {
     lp2p4.SetPtEtaPhiM(Genl4Pt, Genl4Eta, Genl4Phi, Genl4Mass);
   // Define fourvecs for Z and ZZ candidates
   TLorentzVector z1p4, z2p4, zzp4;
-  z1p4.SetPtEtaPhiM(GenZ1pt, GenZ1Eta, GenZ1Phi, GenZ1mass);
-  z2p4.SetPtEtaPhiM(GenZ2pt, GenZ2Eta, GenZ2Phi, GenZ2mass);
+  z1p4.SetPtEtaPhiM(GenZ1Pt, GenZ1Eta, GenZ1Phi, GenZ1Mass);
+  z2p4.SetPtEtaPhiM(GenZ2Pt, GenZ2Eta, GenZ2Phi, GenZ2Mass);
   zzp4 = z1p4 + z2p4;
 
   GenCosTheta1 = PolCosTheta(zzp4, z1p4, lp1p4);
@@ -180,7 +180,7 @@ void ZZGenSelector::GetPtOrderedPolarizationVariables() {
   // Define positive leptons from each Z (e.g. lp1p4 is fourvec for positive lep in Z1)
   TLorentzVector lp1p4, lp2p4;
   TLorentzVector z1p4, z2p4, zzp4;
-  if (GenZ1pt > GenZ2pt) {
+  if (GenZ1Pt > GenZ2Pt) {
     if (Genl1PdgId > 0)
       lp1p4.SetPtEtaPhiM(Genl1Pt, Genl1Eta, Genl1Phi, Genl1Mass);
     else
@@ -189,8 +189,8 @@ void ZZGenSelector::GetPtOrderedPolarizationVariables() {
       lp2p4.SetPtEtaPhiM(Genl3Pt, Genl3Eta, Genl3Phi, Genl3Mass);
     else
       lp2p4.SetPtEtaPhiM(Genl4Pt, Genl4Eta, Genl4Phi, Genl4Mass);
-    z1p4.SetPtEtaPhiM(GenZ1pt, GenZ1Eta, GenZ1Phi, GenZ1mass);
-    z2p4.SetPtEtaPhiM(GenZ2pt, GenZ2Eta, GenZ2Phi, GenZ2mass);
+    z1p4.SetPtEtaPhiM(GenZ1Pt, GenZ1Eta, GenZ1Phi, GenZ1Mass);
+    z2p4.SetPtEtaPhiM(GenZ2Pt, GenZ2Eta, GenZ2Phi, GenZ2Mass);
   } else {
     if (Genl3PdgId > 0)
       lp1p4.SetPtEtaPhiM(Genl3Pt, Genl3Eta, Genl3Phi, Genl3Mass);
@@ -200,8 +200,8 @@ void ZZGenSelector::GetPtOrderedPolarizationVariables() {
       lp2p4.SetPtEtaPhiM(Genl1Pt, Genl1Eta, Genl1Phi, Genl1Mass);
     else
       lp2p4.SetPtEtaPhiM(Genl2Pt, Genl2Eta, Genl2Phi, Genl2Mass);
-    z1p4.SetPtEtaPhiM(GenZ2pt, GenZ2Eta, GenZ2Phi, GenZ2mass);
-    z2p4.SetPtEtaPhiM(GenZ1pt, GenZ1Eta, GenZ1Phi, GenZ1mass);
+    z1p4.SetPtEtaPhiM(GenZ2Pt, GenZ2Eta, GenZ2Phi, GenZ2Mass);
+    z2p4.SetPtEtaPhiM(GenZ1Pt, GenZ1Eta, GenZ1Phi, GenZ1Mass);
   }
   zzp4 = z1p4 + z2p4;
 
@@ -258,10 +258,10 @@ void ZZGenSelector::SetBranchesUWVV() {
 
   if (channel_ == eeee) {
     // std::cout<<"enum channel_: "<<channel_<<std::endl;
-    fChain->SetBranchAddress("e1_e2_Mass", &GenZ1mass, &b_GenZ1mass);
-    fChain->SetBranchAddress("e3_e4_Mass", &GenZ2mass, &b_GenZ2mass);
-    fChain->SetBranchAddress("e1_e2_Pt", &GenZ1pt, &b_GenZ1pt);
-    fChain->SetBranchAddress("e3_e4_Pt", &GenZ2pt, &b_GenZ2pt);
+    fChain->SetBranchAddress("e1_e2_Mass", &GenZ1Mass, &b_GenZ1Mass);
+    fChain->SetBranchAddress("e3_e4_Mass", &GenZ2Mass, &b_GenZ2Mass);
+    fChain->SetBranchAddress("e1_e2_Pt", &GenZ1Pt, &b_GenZ1Pt);
+    fChain->SetBranchAddress("e3_e4_Pt", &GenZ2Pt, &b_GenZ2Pt);
     fChain->SetBranchAddress("e1_e2_Phi", &GenZ1Phi, &b_GenZ1Phi);
     fChain->SetBranchAddress("e3_e4_Phi", &GenZ2Phi, &b_GenZ2Phi);
     fChain->SetBranchAddress("e1_e2_Eta", &GenZ1Eta, &b_GenZ1Eta);
@@ -290,10 +290,10 @@ void ZZGenSelector::SetBranchesUWVV() {
   // Add 2e2mu channel also but it still needs to differentiate which one is Z1Mass and which one is Z2Mass leptons
   // This is done with a flag at the time of Process for each event on the fly
   else if (channel_ == eemm || channel_ == mmee) {
-    fChain->SetBranchAddress("e1_e2_Mass", &GenZ1mass, &b_GenZ1mass);
-    fChain->SetBranchAddress("m1_m2_Mass", &GenZ2mass, &b_GenZ2mass);
-    fChain->SetBranchAddress("e1_e2_Pt", &GenZ1pt, &b_GenZ1pt);
-    fChain->SetBranchAddress("m1_m2_Pt", &GenZ2pt, &b_GenZ2pt);
+    fChain->SetBranchAddress("e1_e2_Mass", &GenZ1Mass, &b_GenZ1Mass);
+    fChain->SetBranchAddress("m1_m2_Mass", &GenZ2Mass, &b_GenZ2Mass);
+    fChain->SetBranchAddress("e1_e2_Pt", &GenZ1Pt, &b_GenZ1Pt);
+    fChain->SetBranchAddress("m1_m2_Pt", &GenZ2Pt, &b_GenZ2Pt);
     fChain->SetBranchAddress("e1_e2_Phi", &GenZ1Phi, &b_GenZ1Phi);
     fChain->SetBranchAddress("m1_m2_Phi", &GenZ2Phi, &b_GenZ2Phi);
     fChain->SetBranchAddress("e1_e2_Eta", &GenZ1Eta, &b_GenZ1Eta);
@@ -319,10 +319,10 @@ void ZZGenSelector::SetBranchesUWVV() {
     fChain->SetBranchAddress("m1Phi", &Genl3Phi, &b_Genl3Phi);
     fChain->SetBranchAddress("m2Phi", &Genl4Phi, &b_Genl4Phi);
   } else if (channel_ == mmmm) {
-    fChain->SetBranchAddress("m1_m2_Mass", &GenZ1mass, &b_GenZ1mass);
-    fChain->SetBranchAddress("m3_m4_Mass", &GenZ2mass, &b_GenZ2mass);
-    fChain->SetBranchAddress("m1_m2_Pt", &GenZ1pt, &b_GenZ1pt);
-    fChain->SetBranchAddress("m3_m4_Pt", &GenZ2pt, &b_GenZ2pt);
+    fChain->SetBranchAddress("m1_m2_Mass", &GenZ1Mass, &b_GenZ1Mass);
+    fChain->SetBranchAddress("m3_m4_Mass", &GenZ2Mass, &b_GenZ2Mass);
+    fChain->SetBranchAddress("m1_m2_Pt", &GenZ1Pt, &b_GenZ1Pt);
+    fChain->SetBranchAddress("m3_m4_Pt", &GenZ2Pt, &b_GenZ2Pt);
     fChain->SetBranchAddress("m1_m2_Phi", &GenZ1Phi, &b_GenZ1Phi);
     fChain->SetBranchAddress("m3_m4_Phi", &GenZ2Phi, &b_GenZ2Phi);
     fChain->SetBranchAddress("m1_m2_Eta", &GenZ1Eta, &b_GenZ1Eta);
@@ -360,8 +360,8 @@ void ZZGenSelector::SetBranchesUWVV() {
 
 void ZZGenSelector::SetVariables(Long64_t entry) {
   if (!(e1e2IsZ1())) {
-    std::swap(GenZ1mass, GenZ2mass);
-    std::swap(GenZ1pt, GenZ2pt);
+    std::swap(GenZ1Mass, GenZ2Mass);
+    std::swap(GenZ1Pt, GenZ2Pt);
     std::swap(GenZ1Phi, GenZ2Phi);
     std::swap(GenZ1Eta, GenZ2Eta);
     std::swap(Genl1PdgId, Genl3PdgId);
@@ -376,12 +376,12 @@ void ZZGenSelector::SetVariables(Long64_t entry) {
     std::swap(Genl2Phi, Genl4Phi);
   }
 }
-bool ZZGenSelector::ZZSelection() { return (GenZ1mass > 60.0 && GenZ1mass < 120.0) && (GenZ2mass > 60.0 && GenZ2mass < 120.0); }
+bool ZZGenSelector::ZZSelection() { return (GenZ1Mass > 60.0 && GenZ1Mass < 120.0) && (GenZ2Mass > 60.0 && GenZ2Mass < 120.0); }
 // We already require 4 < Z1,Z2 < 120  in the "Loose Skim"
-bool ZZGenSelector::ZSelection() { return GenZ1mass > 40.0 && GenZ2mass > 12.0; }
+bool ZZGenSelector::ZSelection() { return GenZ1Mass > 40.0 && GenZ2Mass > 12.0; }
 bool ZZGenSelector::Z4lSelection() { return GenMass > 80.0 && GenMass < 100.0; }
 
-bool ZZGenSelector::e1e2IsZ1() { return (std::abs(GenZ1mass - 91.1876) < std::abs(GenZ2mass - 91.1876)); }
+bool ZZGenSelector::e1e2IsZ1() { return (std::abs(GenZ1Mass - 91.1876) < std::abs(GenZ2Mass - 91.1876)); }
 
 void ZZGenSelector::FillHistograms(Long64_t entry, std::pair<Systematic, std::string> variation) {
   for (size_t i = 0; i < lheWeights.size(); i++)  // expect 0 to 111 currently
@@ -440,8 +440,8 @@ void ZZGenSelector::FillHistograms(Long64_t entry, std::pair<Systematic, std::st
     SafeHistFill(weighthistMap1D_, getHistName("Genyield", variation.second), 1, i, lheWeights[i] / lheWeights[0] * Genweight);
     SafeHistFill(weighthistMap1D_, getHistName("GenMass", variation.second), GenMass, i, lheWeights[i] / lheWeights[0] * Genweight);
     SafeHistFill(weighthistMap1D_, getHistName("GenZZPt", variation.second), GenPt, i, lheWeights[i] / lheWeights[0] * Genweight);
-    SafeHistFill(weighthistMap1D_, getHistName("GenZPt", variation.second), GenZ1pt, i, lheWeights[i] / lheWeights[0] * Genweight);
-    SafeHistFill(weighthistMap1D_, getHistName("GenZPt", variation.second), GenZ2pt, i, lheWeights[i] / lheWeights[0] * Genweight);
+    SafeHistFill(weighthistMap1D_, getHistName("GenZPt", variation.second), GenZ1Pt, i, lheWeights[i] / lheWeights[0] * Genweight);
+    SafeHistFill(weighthistMap1D_, getHistName("GenZPt", variation.second), GenZ2Pt, i, lheWeights[i] / lheWeights[0] * Genweight);
     SafeHistFill(weighthistMap1D_, getHistName("GenLepPt", variation.second), Genl1Pt, i, lheWeights[i] / lheWeights[0] * Genweight);
     SafeHistFill(weighthistMap1D_, getHistName("GenLepPt", variation.second), Genl2Pt, i, lheWeights[i] / lheWeights[0] * Genweight);
     SafeHistFill(weighthistMap1D_, getHistName("GenLepPt", variation.second), Genl3Pt, i, lheWeights[i] / lheWeights[0] * Genweight);
@@ -496,15 +496,15 @@ void ZZGenSelector::FillHistograms(Long64_t entry, std::pair<Systematic, std::st
   }
   //End filling ntuple
 
-  float zpt_array[] = {GenZ1pt, GenZ2pt};
+  float zpt_array[] = {GenZ1Pt, GenZ2Pt};
   std::sort(zpt_array, zpt_array + 2, std::greater<float>());
   SafeHistFill(histMap1D_, getHistName("Genyield", variation.second), 1, Genweight);
   SafeHistFill(histMap1D_, getHistName("GenMass", variation.second), GenMass, Genweight);
   SafeHistFill(histMap1D_, getHistName("GennJets", variation.second), GenjetPt->size(), Genweight);
-  SafeHistFill(histMap1D_, getHistName("GenZMass", variation.second), GenZ1mass, Genweight);
-  SafeHistFill(histMap1D_, getHistName("GenZMass", variation.second), GenZ2mass, Genweight);
-  SafeHistFill(histMap1D_, getHistName("GenZPt", variation.second), GenZ1pt, Genweight);
-  SafeHistFill(histMap1D_, getHistName("GenZPt", variation.second), GenZ2pt, Genweight);
+  SafeHistFill(histMap1D_, getHistName("GenZMass", variation.second), GenZ1Mass, Genweight);
+  SafeHistFill(histMap1D_, getHistName("GenZMass", variation.second), GenZ2Mass, Genweight);
+  SafeHistFill(histMap1D_, getHistName("GenZPt", variation.second), GenZ1Pt, Genweight);
+  SafeHistFill(histMap1D_, getHistName("GenZPt", variation.second), GenZ2Pt, Genweight);
   SafeHistFill(histMap1D_, getHistName("GenZPtLeading", variation.second), zpt_array[0], Genweight);
   SafeHistFill(histMap1D_, getHistName("GenZPtSubleading", variation.second), zpt_array[1], Genweight);
   SafeHistFill(histMap1D_, getHistName("GenZZPt", variation.second), GenPt, Genweight);
