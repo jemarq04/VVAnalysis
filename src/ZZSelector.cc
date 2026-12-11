@@ -1368,9 +1368,9 @@ void ZZSelector::FillHistograms(Long64_t entry, std::pair<Systematic, std::strin
       if (channel_ == eemm || channel_ == mmee) {
         SafeHistFill(weighthistMap1D_, getHistName("dPhiOSll", variation.second), dPhiOSll, i, lheweight);
       }
-      SafeHistFill(weighthistMap1D_, getHistName("CosThetaLeading", variation.second), CosThetaLeading, i, lheweight);
-      SafeHistFill(weighthistMap1D_, getHistName("CosThetaSubleading", variation.second), CosThetaSubleading, i, lheweight);
-      SafeHistFill(weighthistMap1D_, getHistName("CosThetaStarLeading", variation.second), CosThetaStarLeading, i, lheweight);
+      //SafeHistFill(weighthistMap1D_, getHistName("CosThetaLeading", variation.second), CosThetaLeading, i, lheweight);
+      //SafeHistFill(weighthistMap1D_, getHistName("CosThetaSubleading", variation.second), CosThetaSubleading, i, lheweight);
+      //SafeHistFill(weighthistMap1D_, getHistName("CosThetaStarLeading", variation.second), CosThetaStarLeading, i, lheweight);
     }
   }
 
@@ -1470,9 +1470,9 @@ void ZZSelector::FillHistograms(Long64_t entry, std::pair<Systematic, std::strin
   if (channel_ == eemm || channel_ == mmee) {
     SafeHistFill(histMap1D_, getHistName("dPhiOSll", variation.second), dPhiOSll, weight);
   }
-  SafeHistFill(histMap1D_, getHistName("CosThetaLeading", variation.second), CosThetaLeading, weight);
-  SafeHistFill(histMap1D_, getHistName("CosThetaSubleading", variation.second), CosThetaSubleading, weight);
-  SafeHistFill(histMap1D_, getHistName("CosThetaStarLeading", variation.second), CosThetaStarLeading, weight);
+  //SafeHistFill(histMap1D_, getHistName("CosThetaLeading", variation.second), CosThetaLeading, weight);
+  //SafeHistFill(histMap1D_, getHistName("CosThetaSubleading", variation.second), CosThetaSubleading, weight);
+  //SafeHistFill(histMap1D_, getHistName("CosThetaStarLeading", variation.second), CosThetaStarLeading, weight);
   //SafeHistFill(histMap1D_, getHistName("Lep1Iso", variation.second), l1Iso, weight);
   //SafeHistFill(histMap1D_, getHistName("Lep2Iso", variation.second), l2Iso, weight);
   //SafeHistFill(histMap1D_, getHistName("Lep3Iso", variation.second), l3Iso, weight);

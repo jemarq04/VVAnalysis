@@ -88,6 +88,9 @@ systHist_Ori = [
     "CosThetaStar",
     "RapidityDiff",
     "dPhiOSll",
+    "CosThetaLeading",
+    "CosThetaSubleading",
+    "CosThetaStarLeading",
 ]
 
 # systHistList = baseList
@@ -132,6 +135,9 @@ systHistList = [
     "CosThetaStar",
     "RapidityDiff",
     "dPhiOSll",
+    "CosThetaLeading",
+    "CosThetaSubleading",
+    "CosThetaStarLeading",
 ]
 # systHistList = ["yield", "Mass", "MassFull", "nJets", "jetPt[1]", "jetPt[0]", "jetEta[0]", "jetEta[1]", "absjetEta[0]", "absjetEta[1]", "mjj", "dEtajj",
 # "Mass0j", "Mass1j", "Mass2j", "Mass3j", "Mass34j", "Mass4j", "Mass0jFull", "Mass1jFull", "Mass2jFull", "Mass3jFull", "Mass34jFull", "Mass4jFull"]
@@ -247,6 +253,9 @@ hists1D_Ori = [
     "CosThetaStar",
     "RapidityDiff",
     "dPhiOSll",
+    "CosThetaLeading",
+    "CosThetaSubleading",
+    "CosThetaStarLeading",
 ]
 
 # hists1DList = baseList
@@ -506,6 +515,14 @@ Genhists1D_Ori = [
     "GenabsjetEta[0]",
     "GenabsjetEta[1]",
     "GendEtajj",
+    "GenCosTheta1",
+    "GenCosTheta2",
+    "GenCosThetaStar",
+    "GenRapidityDiff",
+    "GendPhiOSll",
+    "GenCosThetaLeading",
+    "GenCosThetaSubleading",
+    "GenCosThetaStarLeading",
 ]
 
 Genhists1D = [
@@ -543,6 +560,14 @@ Genhists1D = [
     "GendRZ1Z2",
     "GenZPtLeading",
     "GenZPtSubleading",
+    "GenCosTheta1",
+    "GenCosTheta2",
+    "GenCosThetaStar",
+    "GenRapidityDiff",
+    "GendPhiOSll",
+    "GenCosThetaLeading",
+    "GenCosThetaSubleading",
+    "GenCosThetaStarLeading",
 ]
 
 
