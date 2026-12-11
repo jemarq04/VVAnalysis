@@ -72,6 +72,10 @@ void ZZResponseMatrixMaker::SetGenBranchesUWVV() {
     GenTree_->SetBranchAddress("e2Phi", &Genl2Phi, &b_Genl2Phi);
     GenTree_->SetBranchAddress("e3Phi", &Genl3Phi, &b_Genl3Phi);
     GenTree_->SetBranchAddress("e4Phi", &Genl4Phi, &b_Genl4Phi);
+    GenTree_->SetBranchAddress("e1Mass", &Genl1Mass, &b_Genl1Mass);
+    GenTree_->SetBranchAddress("e2Mass", &Genl2Mass, &b_Genl2Mass);
+    GenTree_->SetBranchAddress("e3Mass", &Genl3Mass, &b_Genl3Mass);
+    GenTree_->SetBranchAddress("e4Mass", &Genl4Mass, &b_Genl4Mass);
     GenTree_->SetBranchAddress("e1PdgId", &Genl1PdgId, &b_Genl1PdgId);
     GenTree_->SetBranchAddress("e2PdgId", &Genl2PdgId, &b_Genl2PdgId);
     GenTree_->SetBranchAddress("e3PdgId", &Genl3PdgId, &b_Genl3PdgId);
@@ -97,6 +101,10 @@ void ZZResponseMatrixMaker::SetGenBranchesUWVV() {
     GenTree_->SetBranchAddress("e2Phi", &Genl2Phi, &b_Genl2Phi);
     GenTree_->SetBranchAddress("m1Phi", &Genl3Phi, &b_Genl3Phi);
     GenTree_->SetBranchAddress("m2Phi", &Genl4Phi, &b_Genl4Phi);
+    GenTree_->SetBranchAddress("e1Mass", &Genl1Mass, &b_Genl1Mass);
+    GenTree_->SetBranchAddress("e2Mass", &Genl2Mass, &b_Genl2Mass);
+    GenTree_->SetBranchAddress("m1Mass", &Genl3Mass, &b_Genl3Mass);
+    GenTree_->SetBranchAddress("m2Mass", &Genl4Mass, &b_Genl4Mass);
     GenTree_->SetBranchAddress("e1PdgId", &Genl1PdgId, &b_Genl1PdgId);
     GenTree_->SetBranchAddress("e2PdgId", &Genl2PdgId, &b_Genl2PdgId);
     GenTree_->SetBranchAddress("m1PdgId", &Genl3PdgId, &b_Genl3PdgId);
@@ -122,6 +130,10 @@ void ZZResponseMatrixMaker::SetGenBranchesUWVV() {
     GenTree_->SetBranchAddress("m2Phi", &Genl2Phi, &b_Genl2Phi);
     GenTree_->SetBranchAddress("m3Phi", &Genl3Phi, &b_Genl3Phi);
     GenTree_->SetBranchAddress("m4Phi", &Genl4Phi, &b_Genl4Phi);
+    GenTree_->SetBranchAddress("m1Mass", &Genl1Mass, &b_Genl1Mass);
+    GenTree_->SetBranchAddress("m2Mass", &Genl2Mass, &b_Genl2Mass);
+    GenTree_->SetBranchAddress("m3Mass", &Genl3Mass, &b_Genl3Mass);
+    GenTree_->SetBranchAddress("m4Mass", &Genl4Mass, &b_Genl4Mass);
     GenTree_->SetBranchAddress("m1PdgId", &Genl1PdgId, &b_Genl1PdgId);
     GenTree_->SetBranchAddress("m2PdgId", &Genl2PdgId, &b_Genl2PdgId);
     GenTree_->SetBranchAddress("m3PdgId", &Genl3PdgId, &b_Genl3PdgId);
@@ -177,6 +189,10 @@ void ZZResponseMatrixMaker::LoadGenBranchesUWVV(Long64_t entry) {
   b_Genl2Phi->GetEntry(entry);
   b_Genl3Phi->GetEntry(entry);
   b_Genl4Phi->GetEntry(entry);
+  b_Genl1Mass->GetEntry(entry);
+  b_Genl2Mass->GetEntry(entry);
+  b_Genl3Mass->GetEntry(entry);
+  b_Genl4Mass->GetEntry(entry);
   b_Genl1PdgId->GetEntry(entry);
   b_Genl2PdgId->GetEntry(entry);
   b_Genl3PdgId->GetEntry(entry);
@@ -194,6 +210,8 @@ void ZZResponseMatrixMaker::LoadGenBranchesUWVV(Long64_t entry) {
     std::swap(Genl2Eta, Genl4Eta);
     std::swap(Genl1Phi, Genl3Phi);
     std::swap(Genl2Phi, Genl4Phi);
+    std::swap(Genl1Mass, Genl3Mass);
+    std::swap(Genl2Mass, Genl4Mass);
     std::swap(Genl1PdgId, Genl3PdgId);
     std::swap(Genl2PdgId, Genl4PdgId);
   }
@@ -234,6 +252,13 @@ void ZZResponseMatrixMaker::FillHistograms(Long64_t entry, std::pair<Systematic,
   std::sort(genzpt, genzpt + 2, std::greater<float>());
   SafeHistFill(histMap2D_, getHistName("ZPtLeading_ResponseMatrix", variation.second), zpt[0], genzpt[0], weight);
   SafeHistFill(histMap2D_, getHistName("ZPtSubleading_ResponseMatrix", variation.second), zpt[1], genzpt[1], weight);
+
+  GetPtOrderedPolarizationVariables();
+  SafeHistFill(histMap2D_, getHistName("CosThetaLeading_ResponseMatrix", variation.second), CosThetaLeading, GenCosThetaLeading, weight);
+  SafeHistFill(histMap2D_, getHistName("CosThetaSubleading_ResponseMatrix", variation.second), CosThetaSubleading, GenCosThetaSubleading, weight);
+  SafeHistFill(histMap2D_, getHistName("CosThetaStarLeading_ResponseMatrix", variation.second), CosThetaStarLeading, GenCosThetaStarLeading, weight);
+  SafeHistFill(histMap2D_, getHistName("RapidityDiff_ResponseMatrix", variation.second), RapidityDiff, GenRapidityDiff, weight);
+  SafeHistFill(histMap2D_, getHistName("dPhiOSll_ResponseMatrix", variation.second), dPhiOSll, GendPhiOSll, weight);
 
   // Fill single leading lepton response matrices
   struct Lepton {
@@ -313,4 +338,69 @@ void ZZResponseMatrixMaker::FillHistograms(Long64_t entry, std::pair<Systematic,
   SafeHistFill(histMap2D_, getHistName("LepPhi_ResponseMatrix", variation.second), leps[2].phi, genleps[matches[2]].phi, weight);
   SafeHistFill(histMap2D_, getHistName("LepPhi_ResponseMatrix", variation.second), leps[3].phi, genleps[matches[3]].phi, weight);
   */
+}
+
+void ZZResponseMatrixMaker::GetPtOrderedPolarizationVariables() {
+  // Define positive leptons from each Z (e.g. lp1p4 is fourvec for positive lep in Z1)
+  TLorentzVector lp1p4, lp2p4;
+  TLorentzVector z1p4, z2p4, zzp4;
+  if (GenZ1Pt > GenZ2Pt) {
+    if (Genl1PdgId > 0)
+      lp1p4.SetPtEtaPhiM(Genl1Pt, Genl1Eta, Genl1Phi, Genl1Mass);
+    else
+      lp1p4.SetPtEtaPhiM(Genl2Pt, Genl2Eta, Genl2Phi, Genl2Mass);
+    if (Genl3PdgId > 0)
+      lp2p4.SetPtEtaPhiM(Genl3Pt, Genl3Eta, Genl3Phi, Genl3Mass);
+    else
+      lp2p4.SetPtEtaPhiM(Genl4Pt, Genl4Eta, Genl4Phi, Genl4Mass);
+    z1p4.SetPtEtaPhiM(GenZ1Pt, GenZ1Eta, GenZ1Phi, GenZ1Mass);
+    z2p4.SetPtEtaPhiM(GenZ2Pt, GenZ2Eta, GenZ2Phi, GenZ2Mass);
+  } else {
+    if (Genl3PdgId > 0)
+      lp1p4.SetPtEtaPhiM(Genl3Pt, Genl3Eta, Genl3Phi, Genl3Mass);
+    else
+      lp1p4.SetPtEtaPhiM(Genl4Pt, Genl4Eta, Genl4Phi, Genl4Mass);
+    if (Genl1PdgId > 0)
+      lp2p4.SetPtEtaPhiM(Genl1Pt, Genl1Eta, Genl1Phi, Genl1Mass);
+    else
+      lp2p4.SetPtEtaPhiM(Genl2Pt, Genl2Eta, Genl2Phi, Genl2Mass);
+    z1p4.SetPtEtaPhiM(GenZ2Pt, GenZ2Eta, GenZ2Phi, GenZ2Mass);
+    z2p4.SetPtEtaPhiM(GenZ1Pt, GenZ1Eta, GenZ1Phi, GenZ1Mass);
+  }
+  zzp4 = z1p4 + z2p4;
+
+  GenCosThetaLeading = PolCosTheta(zzp4, z1p4, lp1p4);
+  GenCosThetaSubleading = PolCosTheta(zzp4, z2p4, lp2p4);
+  GenCosThetaStarLeading = PolCosThetaStar(zzp4, z1p4);
+
+  // Also include order-independent variables here to avoid a separate function call
+  GenRapidityDiff = std::abs(z1p4.Rapidity() - z2p4.Rapidity());
+  // delta phi between positron and muon
+  if (channel_ == eemm) {
+    if (Genl1PdgId > 0) {  //l1 is positron
+      if (Genl3PdgId < 0)
+        GendPhiOSll = deltaPhi(Genl1Phi, Genl3Phi);
+      else
+        GendPhiOSll = deltaPhi(Genl1Phi, Genl4Phi);
+    } else {  //l2 is positron
+      if (Genl3PdgId < 0)
+        GendPhiOSll = deltaPhi(Genl2Phi, Genl3Phi);
+      else
+        GendPhiOSll = deltaPhi(Genl2Phi, Genl4Phi);
+    }
+  } else if (channel_ == mmee) {
+    if (Genl3PdgId > 0) {  //l3 is positron
+      if (Genl1PdgId < 0)
+        GendPhiOSll = deltaPhi(Genl3Phi, Genl1Phi);
+      else
+        GendPhiOSll = deltaPhi(Genl3Phi, Genl2Phi);
+    } else {  //l4 is positron
+      if (Genl1PdgId < 0)
+        GendPhiOSll = deltaPhi(Genl4Phi, Genl1Phi);
+      else
+        GendPhiOSll = deltaPhi(Genl4Phi, Genl2Phi);
+    }
+  } else {
+    GendPhiOSll = -99;
+  }
 }

@@ -31,6 +31,10 @@ class ZZResponseMatrixMaker : public ZZSelector {
   Float_t Genl2Phi;
   Float_t Genl3Phi;
   Float_t Genl4Phi;
+  Float_t Genl1Mass;
+  Float_t Genl2Mass;
+  Float_t Genl3Mass;
+  Float_t Genl4Mass;
   Int_t Genl1PdgId;
   Int_t Genl2PdgId;
   Int_t Genl3PdgId;
@@ -61,6 +65,10 @@ class ZZResponseMatrixMaker : public ZZSelector {
   TBranch* b_Genl2Phi;
   TBranch* b_Genl3Phi;
   TBranch* b_Genl4Phi;
+  TBranch* b_Genl1Mass;
+  TBranch* b_Genl2Mass;
+  TBranch* b_Genl3Mass;
+  TBranch* b_Genl4Mass;
   TBranch* b_Genl1PdgId;
   TBranch* b_Genl2PdgId;
   TBranch* b_Genl3PdgId;
@@ -69,6 +77,11 @@ class ZZResponseMatrixMaker : public ZZSelector {
   // Additional values
   Float_t GenDPhiZZ;
   Float_t GenDRZZ;
+  Float_t GenCosThetaLeading;
+  Float_t GenCosThetaSubleading;
+  Float_t GenCosThetaStarLeading;
+  Float_t GenRapidityDiff;
+  Float_t GendPhiOSll;
 
   virtual void Init(TTree* tree) override;
   ClassDefOverride(ZZResponseMatrixMaker, 0);
@@ -85,6 +98,8 @@ private:
   std::map<Long64_t, bool> GenEventsMatched_;
   void StoreGenEvents();
   bool GetGenEvent(ULong64_t event);
+
+  void GetPtOrderedPolarizationVariables();
 };
 
 #endif
