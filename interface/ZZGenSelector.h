@@ -4,6 +4,7 @@
 #include <vector>
 #include "Analysis/VVAnalysis/interface/SelectorBase.h"
 #include <TH3.h>
+#include "TLorentzVector.h"
 
 class ZZGenSelector : public SelectorBase {
 public:
@@ -27,6 +28,14 @@ public:
   Float_t GenZ1Eta;
   Float_t GenZ2Eta;
 
+  Float_t Genl1PdgId;
+  Float_t Genl2PdgId;
+  Float_t Genl3PdgId;
+  Float_t Genl4PdgId;
+  Float_t Genl1Mass;
+  Float_t Genl2Mass;
+  Float_t Genl3Mass;
+  Float_t Genl4Mass;
   Float_t Genl1Pt;
   Float_t Genl2Pt;
   Float_t Genl3Pt;
@@ -59,6 +68,14 @@ public:
   TBranch* b_GenPt;
   TBranch* b_GenEta;
 
+  TBranch* b_Genl1PdgId;
+  TBranch* b_Genl2PdgId;
+  TBranch* b_Genl3PdgId;
+  TBranch* b_Genl4PdgId;
+  TBranch* b_Genl1Mass;
+  TBranch* b_Genl2Mass;
+  TBranch* b_Genl3Mass;
+  TBranch* b_Genl4Mass;
   TBranch* b_Genl1Pt;
   TBranch* b_Genl2Pt;
   TBranch* b_Genl3Pt;
@@ -74,6 +91,10 @@ public:
 
   TBranch* b_pdfWeights;
   TBranch* b_scaleWeights;
+
+  Float_t GenCosTheta1, GenCosTheta2, GenCosThetaStar;
+  Float_t GenCosThetaLeading, GenCosThetaSubleading, GenCosThetaStarLeading;
+  Float_t GenRapidityDiff, GendPhiOSll;
 
   // Readers to access the data (delete the ones you do not need).
   ZZGenSelector(TTree* /*tree*/ = 0) {}
@@ -96,6 +117,13 @@ protected:
   void FillHistograms(Long64_t entry, std::pair<Systematic, std::string> variation) override;
   bool e1e2IsZ1();
   unsigned int GetLheWeightInfo();
+  static float deltaPhi(float phi1, float phi2);
+  static float deltaEta(float eta1, float eta2);
+  static float deltaR(float eta1, float eta2, float phi1, float phi2);
+  float PolCosTheta(const TLorentzVector& zzp4, const TLorentzVector& zp4_input, const TLorentzVector& lp4_input) const;
+  float PolCosThetaStar(const TLorentzVector& zzp4, const TLorentzVector& zp4_input) const;
+  void GetPolarizationVariables();
+  void GetPtOrderedPolarizationVariables();
 };
 
 #endif
