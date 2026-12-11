@@ -319,6 +319,7 @@ void ZZSelector::LoadBranchesUWVV(Long64_t entry, std::pair<Systematic, std::str
   dRZZ = deltaR(Z1Eta, Z1Phi, Z2Eta, Z2Phi);
 
   GetPolarizationVariables();
+  GetPtOrderedPolarizationVariables();
 }
 
 float ZZSelector::deltaPhi(float phi1, float phi2) {
@@ -337,25 +338,25 @@ float ZZSelector::deltaR(float eta1, float phi1, float eta2, float phi2) {
   return std::sqrt(dPhi * dPhi + dEta * dEta);
 }
 
+float ZZSelector::PolCosTheta(const TLorentzVector& zzp4, const TLorentzVector& zp4_input, const TLorentzVector& lp4_input) const {
+  TLorentzVector zp4 = zp4_input;
+  TLorentzVector lp4 = lp4_input;
+
+  lp4.Boost(-zp4.BoostVector());
+  zp4.Boost(-zzp4.BoostVector());
+
+  return lp4.Vect().Dot(zp4.Vect()) / (lp4.Vect().Mag() * zp4.Vect().Mag());
+}
+
+float ZZSelector::PolCosThetaStar(const TLorentzVector& zzp4, const TLorentzVector& zp4_input) const {
+  TLorentzVector zp4 = zp4_input;
+
+  zp4.Boost(-zzp4.BoostVector());
+
+  return zp4.Vect().Dot(zzp4.Vect()) / (zp4.Vect().Mag() * zzp4.Vect().Mag());
+}
+
 void ZZSelector::GetPolarizationVariables() {
-  // Define functions to calculate CosTheta1, CosTheta2, and CosThetaStar
-  auto polCosTheta = [](const TLorentzVector& zzp4, const TLorentzVector& zp4_input, const TLorentzVector& lp4_input) {
-    TLorentzVector zp4 = zp4_input;
-    TLorentzVector lp4 = lp4_input;
-
-    lp4.Boost(-zp4.BoostVector());
-    zp4.Boost(-zzp4.BoostVector());
-
-    return lp4.Vect().Dot(zp4.Vect()) / (lp4.Vect().Mag() * zp4.Vect().Mag());
-  };
-  auto polCosThetaStar = [](const TLorentzVector& zzp4, const TLorentzVector& zp4_input) {
-    TLorentzVector zp4 = zp4_input;
-
-    zp4.Boost(-zzp4.BoostVector());
-
-    return zp4.Vect().Dot(zzp4.Vect()) / (zp4.Vect().Mag() * zzp4.Vect().Mag());
-  };
-
   // Define positive leptons from each Z (e.g. lp1p4 is fourvec for positive lep in Z1)
   TLorentzVector lp1p4, lp2p4;
   if (l1PdgId > 0)
@@ -372,9 +373,9 @@ void ZZSelector::GetPolarizationVariables() {
   z2p4.SetPtEtaPhiM(Z2Pt, Z2Eta, Z2Phi, Z2Mass);
   zzp4 = z1p4 + z2p4;
 
-  CosTheta1 = polCosTheta(zzp4, z1p4, lp1p4);
-  CosTheta2 = polCosTheta(zzp4, z2p4, lp2p4);
-  CosThetaStar = polCosThetaStar(zzp4, z1p4);
+  CosTheta1 = PolCosTheta(zzp4, z1p4, lp1p4);
+  CosTheta2 = PolCosTheta(zzp4, z2p4, lp2p4);
+  CosThetaStar = PolCosThetaStar(zzp4, z1p4);
 
   RapidityDiff = std::abs(z1p4.Rapidity() - z2p4.Rapidity());
 
@@ -406,6 +407,40 @@ void ZZSelector::GetPolarizationVariables() {
   } else {
     dPhiOSll = -99;
   }
+}
+
+void ZZSelector::GetPtOrderedPolarizationVariables() {
+  // Define positive leptons from each Z (e.g. lp1p4 is fourvec for positive lep in Z1)
+  TLorentzVector lp1p4, lp2p4;
+  TLorentzVector z1p4, z2p4, zzp4;
+  if (Z1Pt > Z2Pt) {
+    if (l1PdgId > 0)
+      lp1p4.SetPtEtaPhiM(l1Pt, l1Eta, l1Phi, l1Mass);
+    else
+      lp1p4.SetPtEtaPhiM(l2Pt, l2Eta, l2Phi, l2Mass);
+    if (l3PdgId > 0)
+      lp2p4.SetPtEtaPhiM(l3Pt, l3Eta, l3Phi, l3Mass);
+    else
+      lp2p4.SetPtEtaPhiM(l4Pt, l4Eta, l4Phi, l4Mass);
+    z1p4.SetPtEtaPhiM(Z1Pt, Z1Eta, Z1Phi, Z1Mass);
+    z2p4.SetPtEtaPhiM(Z2Pt, Z2Eta, Z2Phi, Z2Mass);
+  } else {
+    if (l3PdgId > 0)
+      lp1p4.SetPtEtaPhiM(l3Pt, l3Eta, l3Phi, l3Mass);
+    else
+      lp1p4.SetPtEtaPhiM(l4Pt, l4Eta, l4Phi, l4Mass);
+    if (l1PdgId > 0)
+      lp2p4.SetPtEtaPhiM(l1Pt, l1Eta, l1Phi, l1Mass);
+    else
+      lp2p4.SetPtEtaPhiM(l2Pt, l2Eta, l2Phi, l2Mass);
+    z1p4.SetPtEtaPhiM(Z2Pt, Z2Eta, Z2Phi, Z2Mass);
+    z2p4.SetPtEtaPhiM(Z1Pt, Z1Eta, Z1Phi, Z1Mass);
+  }
+  zzp4 = z1p4 + z2p4;
+
+  CosThetaLeading = PolCosTheta(zzp4, z1p4, lp1p4);
+  CosThetaSubleading = PolCosTheta(zzp4, z2p4, lp2p4);
+  CosThetaStarLeading = PolCosThetaStar(zzp4, z1p4);
 }
 
 void ZZSelector::ApplyScaleFactors() {
@@ -1333,6 +1368,9 @@ void ZZSelector::FillHistograms(Long64_t entry, std::pair<Systematic, std::strin
       if (channel_ == eemm || channel_ == mmee) {
         SafeHistFill(weighthistMap1D_, getHistName("dPhiOSll", variation.second), dPhiOSll, i, lheweight);
       }
+      SafeHistFill(weighthistMap1D_, getHistName("CosThetaLeading", variation.second), CosThetaLeading, i, lheweight);
+      SafeHistFill(weighthistMap1D_, getHistName("CosThetaSubleading", variation.second), CosThetaSubleading, i, lheweight);
+      SafeHistFill(weighthistMap1D_, getHistName("CosThetaStarLeading", variation.second), CosThetaStarLeading, i, lheweight);
     }
   }
 
@@ -1432,6 +1470,9 @@ void ZZSelector::FillHistograms(Long64_t entry, std::pair<Systematic, std::strin
   if (channel_ == eemm || channel_ == mmee) {
     SafeHistFill(histMap1D_, getHistName("dPhiOSll", variation.second), dPhiOSll, weight);
   }
+  SafeHistFill(histMap1D_, getHistName("CosThetaLeading", variation.second), CosThetaLeading, weight);
+  SafeHistFill(histMap1D_, getHistName("CosThetaSubleading", variation.second), CosThetaSubleading, weight);
+  SafeHistFill(histMap1D_, getHistName("CosThetaStarLeading", variation.second), CosThetaStarLeading, weight);
   //SafeHistFill(histMap1D_, getHistName("Lep1Iso", variation.second), l1Iso, weight);
   //SafeHistFill(histMap1D_, getHistName("Lep2Iso", variation.second), l2Iso, weight);
   //SafeHistFill(histMap1D_, getHistName("Lep3Iso", variation.second), l3Iso, weight);

@@ -7,6 +7,7 @@
 #include <TTreeFormula.h>
 #include <Math/Vector4D.h>
 #include <Math/VectorUtil.h>
+#include "TLorentzVector.h"
 
 class ZZSelector : public ZZSelectorBase {
 public:
@@ -26,6 +27,9 @@ public:
   Float_t CosTheta1;
   Float_t CosTheta2;
   Float_t CosThetaStar;
+  Float_t CosThetaLeading;
+  Float_t CosThetaSubleading;
+  Float_t CosThetaStarLeading;
   Float_t RapidityDiff;
   Float_t dPhiOSll;
   float dEtajj;
@@ -148,7 +152,10 @@ protected:
   static float deltaPhi(float phi1, float phi2);
   static float deltaEta(float eta1, float eta2);
   static float deltaR(float eta1, float eta2, float phi1, float phi2);
+  float PolCosTheta(const TLorentzVector& zzp4, const TLorentzVector& zp4_input, const TLorentzVector& lp4_input) const;
+  float PolCosThetaStar(const TLorentzVector& zzp4, const TLorentzVector& zp4_input) const;
   void GetPolarizationVariables();
+  void GetPtOrderedPolarizationVariables();
   std::string GetEleRecoSFName(Float_t ele_pt);
 };
 
