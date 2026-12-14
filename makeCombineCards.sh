@@ -31,7 +31,7 @@ for year in $years; do
     continue
   fi
 
-  [[ -z $infile ]] && tempfile=data/fakeScaleFactorsRun3-ZZ4l$year.root || tempfile=$infile
+  [[ -z $infile ]] && tempfile=HistFiles/SystHists-ZZ4l$year.root || tempfile=$infile
   [[ ! -f $tempfile ]] && die "invalid file: $tempfile"
 
   echo Running ZZ4l$year
