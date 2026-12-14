@@ -28,10 +28,10 @@ public:
   Float_t GenZ1Eta;
   Float_t GenZ2Eta;
 
-  Float_t Genl1PdgId;
-  Float_t Genl2PdgId;
-  Float_t Genl3PdgId;
-  Float_t Genl4PdgId;
+  Int_t Genl1PdgId;
+  Int_t Genl2PdgId;
+  Int_t Genl3PdgId;
+  Int_t Genl4PdgId;
   Float_t Genl1Mass;
   Float_t Genl2Mass;
   Float_t Genl3Mass;
