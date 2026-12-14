@@ -18,6 +18,11 @@ void ZZResponseMatrixMaker::Init(TTree* tree) {
       {pileupDown, "CMS_pileupDown"},
   };
   hists2D_ = {"Mass_ResponseMatrix",
+              "CosThetaLeading_ResponseMatrix",
+              "CosThetaSubleading_ResponseMatrix",
+              "CosThetaStarLeading_ResponseMatrix",
+              "RapidityDiff_ResponseMatrix",
+              "dPhiOSll_ResponseMatrix",
               "ZZPt_ResponseMatrix",
               "dPhiZ1Z2_ResponseMatrix",
               "dRZ1Z2_ResponseMatrix",
@@ -26,6 +31,11 @@ void ZZResponseMatrixMaker::Init(TTree* tree) {
               "LepPt1_ResponseMatrix",
               "LepPt2_ResponseMatrix"};
   systHists2D_ = {"Mass_ResponseMatrix",
+                  "CosThetaLeading_ResponseMatrix",
+                  "CosThetaSubleading_ResponseMatrix",
+                  "CosThetaStarLeading_ResponseMatrix",
+                  "RapidityDiff_ResponseMatrix",
+                  "dPhiOSll_ResponseMatrix",
                   "ZZPt_ResponseMatrix",
                   "dPhiZ1Z2_ResponseMatrix",
                   "dRZ1Z2_ResponseMatrix",
