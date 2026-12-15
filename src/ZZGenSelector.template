@@ -513,18 +513,18 @@ void ZZGenSelector::FillHistograms(Long64_t entry, std::pair<Systematic, std::st
   SafeHistFill(histMap1D_, getHistName("GendRZ1Z2", variation.second), GendRZZ, Genweight);
 
   // Polarization Variables
-  SafeHistFill(histMap1D_, getHistName("CosTheta1", variation.second), GenCosTheta1, Genweight);
-  SafeHistFill(histMap1D_, getHistName("CosTheta2", variation.second), GenCosTheta2, Genweight);
-  SafeHistFill(histMap1D_, getHistName("CosThetaCombined", variation.second), GenCosTheta1, Genweight);
-  SafeHistFill(histMap1D_, getHistName("CosThetaCombined", variation.second), GenCosTheta2, Genweight);
-  SafeHistFill(histMap1D_, getHistName("CosThetaStar", variation.second), GenCosThetaStar, Genweight);
-  SafeHistFill(histMap1D_, getHistName("RapidityDiff", variation.second), GenRapidityDiff, Genweight);
+  SafeHistFill(histMap1D_, getHistName("GenCosTheta1", variation.second), GenCosTheta1, Genweight);
+  SafeHistFill(histMap1D_, getHistName("GenCosTheta2", variation.second), GenCosTheta2, Genweight);
+  SafeHistFill(histMap1D_, getHistName("GenCosThetaCombined", variation.second), GenCosTheta1, Genweight);
+  SafeHistFill(histMap1D_, getHistName("GenCosThetaCombined", variation.second), GenCosTheta2, Genweight);
+  SafeHistFill(histMap1D_, getHistName("GenCosThetaStar", variation.second), GenCosThetaStar, Genweight);
+  SafeHistFill(histMap1D_, getHistName("GenRapidityDiff", variation.second), GenRapidityDiff, Genweight);
   if (channel_ == eemm || channel_ == mmee) {
-    SafeHistFill(histMap1D_, getHistName("dPhiOSll", variation.second), GendPhiOSll, Genweight);
+    SafeHistFill(histMap1D_, getHistName("GendPhiOSll", variation.second), GendPhiOSll, Genweight);
   }
-  SafeHistFill(histMap1D_, getHistName("CosThetaLeading", variation.second), GenCosThetaLeading, Genweight);
-  SafeHistFill(histMap1D_, getHistName("CosThetaSubleading", variation.second), GenCosThetaSubleading, Genweight);
-  SafeHistFill(histMap1D_, getHistName("CosThetaStarLeading", variation.second), GenCosThetaStarLeading, Genweight);
+  SafeHistFill(histMap1D_, getHistName("GenCosThetaLeading", variation.second), GenCosThetaLeading, Genweight);
+  SafeHistFill(histMap1D_, getHistName("GenCosThetaSubleading", variation.second), GenCosThetaSubleading, Genweight);
+  SafeHistFill(histMap1D_, getHistName("GenCosThetaStarLeading", variation.second), GenCosThetaStarLeading, Genweight);
 
   // Making LeptonPt and Eta plots
   Float_t leps[] = {Genl1Pt, Genl2Pt, Genl3Pt, Genl4Pt};
